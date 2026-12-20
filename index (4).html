@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#514fc9">
+<title>A Little Curious Learner | NCERT Chapters Grades 1–5</title>
+<style>
+:root{--ink:#202447;--muted:#69708b;--brand:#5653cf;--bg:#f5f6ff;--line:#e5e7f5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(120deg,#514fc9,#8879f2);color:white;padding:28px 18px 34px}
+.wrap{max-width:1080px;margin:auto;padding:0 16px}.brand{font-size:1.3rem;font-weight:900}.hero h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.1;margin:24px 0 10px}.hero p{max-width:720px;margin:0}
+main{padding:24px 0 50px}.notice{background:#fff8df;border:1px solid #f0dfa0;border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.controls,.grade-card{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 18px #25265a0a}
+.controls{padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:18px}
+label{font-weight:750;display:block;margin-bottom:5px}select,input{width:100%;padding:11px 12px;border:1px solid #d7d9ec;border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+.summary{color:var(--muted);margin:0 0 14px}.grades{display:grid;gap:16px}.grade-card{padding:18px}.grade-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.grade-head h2{margin:0;font-size:1.35rem}.pill{background:#efeeff;color:#4441b5;border-radius:99px;padding:4px 10px;font-size:.82rem;font-weight:750}
+.subjects{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.subject{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fcfcff}.subject h3{margin:0 0 9px;font-size:1.05rem}.subject ol{margin:0;padding-left:25px}.subject li{padding:2px 0}.missing{color:var(--muted);font-size:.94rem;background:#f7f7fb;padding:10px;border-radius:9px}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:.9rem}
+@media(max-width:650px){.subjects{grid-template-columns:1fr}.grade-card{padding:14px}}
+@media print{header,.controls,footer{display:none!important}body{background:white}.grade-card{break-inside:avoid;box-shadow:none}.grade-card[hidden]{display:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap hero">
+ <div class="brand">🌟 A Little Curious Learner</div>
+ <h1>NCERT Chapter Library</h1>
+ <p>Mathematics and Environmental Studies / The World Around Us chapter directory for Grades 1 to 5.</p>
+</div></header>
+<main class="wrap">
+ <div class="notice"><strong>Important curriculum note:</strong> NCERT has a separate Mathematics textbook for Grades 1–5. In the newer NCERT curriculum, the interdisciplinary subject <em>The World Around Us</em> begins in Grade 3 and replaces the old standalone EVS subject. Grades 1 and 2 do not have a separate NCERT EVS textbook chapter list. The EVS topics for those grades should be treated as school-designed supplementary themes, not official NCERT chapters.</div>
+ <section class="controls" aria-label="Filter chapter list">
+  <div><label for="gradeFilter">Grade</label><select id="gradeFilter"><option value="all">All grades</option><option value="1">Grade 1</option><option value="2">Grade 2</option><option value="3">Grade 3</option><option value="4">Grade 4</option><option value="5">Grade 5</option></select></div>
+  <div><label for="subjectFilter">Subject</label><select id="subjectFilter"><option value="all">All subjects</option><option value="Mathematics">Mathematics</option><option value="EVS">EVS / The World Around Us</option></select></div>
+  <div><label for="search">Search chapters</label><input id="search" type="search" placeholder="Search by chapter title…"></div>
+ </section>
+ <p id="summary" class="summary" aria-live="polite"></p>
+ <section id="grades" class="grades"></section>
+</main>
+<footer>A Little Curious Learner • Chapter titles are listed for reference. Follow the textbook edition prescribed by your school.</footer>
+<script>
+"use strict";
+const chapters = {
+  "1": {
+    "Mathematics": [
+      "Finding the Furry Cat!",
+      "What is Long? What is Round?",
+      "Mango Treat",
+      "Making 10",
+      "How Many?",
+      "Vegetable Farm",
+      "Lina’s Family",
+      "Fun with Numbers",
+      "Utsav",
+      "How do I Spend my Day?",
+      "How Many Times?",
+      "How Much Can We Spend?",
+      "So Many Toys"
+    ],
+    "EVS": []
+  },
+  "2": {
+    "Mathematics": [
+      "A Day at the Beach",
+      "Shapes Around Us",
+      "Fun with Numbers",
+      "Shadow Story (Togalu)",
+      "Playing with Lines",
+      "Decoration for Festival",
+      "Rani’s Gift",
+      "Grouping and Sharing",
+      "Which Season Is It?",
+      "Fun at the Fair",
+      "Data Handling"
+    ],
+    "EVS": []
+  },
+  "3": {
+    "Mathematics": [
+      "What’s in a Name?",
+      "Toy Joy",
+      "Double Century",
+      "Vacation with My Nani Maa",
+      "Fun with Shapes",
+      "House of Hundreds – I",
+      "Raksha Bandhan",
+      "Fair Share",
+      "House of Hundreds – II",
+      "Fun at Class Party!",
+      "Filling and Lifting",
+      "Give and Take",
+      "Time Goes On",
+      "The Surajkund Fair"
+    ],
+    "EVS": [
+      "Our Families and Communities",
+      "Going to Mela",
+      "Celebrating Festivals",
+      "Getting to Know Plants",
+      "Plants and Animals Live Together",
+      "Living in Harmony",
+      "Water – A Precious Gift",
+      "Food We Eat",
+      "Staying Healthy and Happy",
+      "The World of Things",
+      "Making Things",
+      "Taking Charge of Waste"
+    ]
+  },
+  "4": {
+    "Mathematics": [
+      "Shapes Around Us",
+      "Hide and Seek",
+      "Pattern Around Us",
+      "Thousands Around Us",
+      "Sharing and Measuring",
+      "Measuring Length",
+      "The Cleanest Village",
+      "Weigh It, Pour It",
+      "Equal Groups",
+      "Elephants, Tigers, and Leopards",
+      "Fun with Symmetry",
+      "Ticking Clocks and Turning Calendar",
+      "The Transport Museum",
+      "Data Handling"
+    ],
+    "EVS": [
+      "Living Together",
+      "Exploring Our Neighbourhood",
+      "Nature Trail",
+      "Growing up with Nature",
+      "Food for Health",
+      "Happy and Healthy Living",
+      "How Things Work",
+      "How Things are Made",
+      "Different Lands, Different Lives",
+      "Our Sky"
+    ]
+  },
+  "5": {
+    "Mathematics": [
+      "We the Travellers – I",
+      "Fractions",
+      "Angles as Turns",
+      "We the Travellers – II",
+      "Far and Near",
+      "The Dairy Farm",
+      "Shapes and Patterns",
+      "Weight and Capacity",
+      "Coconut Farm",
+      "Symmetrical Designs",
+      "Grandmother’s Quilt",
+      "Racing Seconds",
+      "Animal Jumps",
+      "Maps and Locations",
+      "Data Through Pictures"
+    ],
+    "EVS": [
+      "Water – The Essence of Life",
+      "Journey of a River",
+      "The Mystery of Food",
+      "Our School – A Happy Place",
+      "Our Vibrant Country",
+      "Some Unique Places",
+      "Energy – How Things Work",
+      "Clothes – How Things are Made",
+      "Rhythms of Nature",
+      "Earth – Our Shared Home"
+    ]
+  }
+};
+const gradeFilter=document.getElementById("gradeFilter");
+const subjectFilter=document.getElementById("subjectFilter");
+const search=document.getElementById("search");
+const gradesEl=document.getElementById("grades");
+const summary=document.getElementById("summary");
+function esc(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function render(){
+ const gradeChoice=gradeFilter.value,subjectChoice=subjectFilter.value,term=search.value.trim().toLocaleLowerCase();
+ let visibleGrades=0,visibleChapters=0;
+ gradesEl.innerHTML=Object.entries(chapters).map(([grade,subjects])=>{
+  if(gradeChoice!=="all"&&gradeChoice!==grade)return "";
+  const math=subjects.Mathematics.filter(x=>(subjectChoice==="all"||subjectChoice==="Mathematics")&&x.toLocaleLowerCase().includes(term));
+  const evs=subjects.EVS.filter(x=>(subjectChoice==="all"||subjectChoice==="EVS")&&x.toLocaleLowerCase().includes(term));
+  const hasMath=math.length>0,hasEvs=evs.length>0;
+  const showNoEvs=(subjectChoice==="all"||subjectChoice==="EVS")&&subjects.EVS.length===0&&!term;
+  if(!hasMath&&!hasEvs&&!showNoEvs)return "";
+  visibleGrades++;visibleChapters+=math.length+evs.length;
+  const mathHtml=hasMath?`<ol>${math.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:'<p class="missing">No matching Mathematics chapters.</p>';
+  const evsHtml=hasEvs?`<ol>${evs.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:(showNoEvs?'<p class="missing">No separate NCERT EVS textbook chapter list for this grade. Add age-appropriate EVS themes as supplementary lessons.</p>':'<p class="missing">No matching EVS chapters.</p>');
+  return `<article class="grade-card"><div class="grade-head"><h2>Grade ${grade}</h2><span class="pill">${math.length+evs.length} listed chapters</span></div><div class="subjects"><section class="subject"><h3>📐 Mathematics</h3>${mathHtml}</section><section class="subject"><h3>🌱 EVS / The World Around Us</h3>${evsHtml}</section></div></article>`;
+ }).join("");
+ summary.textContent=`Showing ${visibleChapters} chapter titles across ${visibleGrades} grade${visibleGrades===1?"":"s"}.`;
+ if(!visibleGrades)gradesEl.innerHTML='<div class="grade-card">No chapters found. Try another search.</div>';
+}
+[gradeFilter,subjectFilter].forEach(el=>el.addEventListener("change",render));
+search.addEventListener("input",render);
+render();
+</script>
+</body>
+</html>

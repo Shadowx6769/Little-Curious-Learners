@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#514fc9">
+  <title>About Us | A Little Curious Learner</title>
+  <style>
+    :root { --ink:#202447; --muted:#68708b; --brand:#5653cf; --bg:#f5f6ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif; }
+    header { padding:22px 18px; color:white; background:linear-gradient(120deg,#514fc9,#8879f2); }
+    .wrap { width:min(900px, calc(100% - 32px)); margin:auto; }
+    .brand { font-size:1.25rem; font-weight:850; }
+    main { padding:36px 0 54px; }
+    .card { background:white; border:1px solid #e5e7f5; border-radius:20px; padding:clamp(20px,4vw,38px); box-shadow:0 8px 24px #25265a0d; }
+    h1 { font-size:clamp(2rem,5vw,3rem); line-height:1.12; margin:0 0 14px; }
+    h2 { margin:26px 0 8px; font-size:1.25rem; }
+    p { margin:10px 0; }
+    .lead { color:#454b69; font-size:1.1rem; }
+    .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin:20px 0; }
+    .tile { background:#f2f1ff; border-radius:14px; padding:15px; }
+    .tile strong { display:block; color:#403db2; margin-bottom:4px; }
+    a.button { display:inline-block; margin-top:22px; padding:11px 17px; border-radius:11px; color:white; background:var(--brand); text-decoration:none; font-weight:750; }
+    a.button:focus-visible { outline:3px solid #b8b5ff; outline-offset:3px; }
+    footer { text-align:center; color:var(--muted); padding:20px; font-size:.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand">🌟 A Little Curious Learner</div>
+    </div>
+  </header>
+  <main class="wrap">
+    <article class="card">
+      <h1>About Us</h1>
+      <p class="lead">Welcome to <strong>A Little Curious Learner</strong> — a friendly learning space made to encourage children to ask questions, explore ideas and enjoy learning.</p>
+
+      <h2>Our purpose</h2>
+      <p>We want learning to feel clear, welcoming and fun. Our website brings school topics together in one easy-to-explore place, helping young learners build confidence one small step at a time.</p>
+
+      <h2>What you can explore</h2>
+      <div class="tiles">
+        <div class="tile"><strong>📐 Mathematics</strong>Explore numbers, shapes, patterns and problem-solving.</div>
+        <div class="tile"><strong>🌱 EVS</strong>Discover people, places, plants, animals and the world around us.</div>
+        <div class="tile"><strong>📚 Grade-wise learning</strong>Find learning topics arranged for Grades 1 to 5.</div>
+      </div>
+
+      <h2>Our learning promise</h2>
+      <p>We aim to use simple explanations, practice activities and a child-friendly design. The chapter list is a learning guide; textbook editions and school syllabuses can differ, so students should follow the books recommended by their teachers.</p>
+
+      <h2>Made for curious minds</h2>
+      <p>Every question is a chance to discover something new. Keep exploring, keep practising and stay curious!</p>
+
+      <a class="button" href="index.html">← Back to Home</a>
+    </article>
+  </main>
+  <footer>© A Little Curious Learner • Learn a little every day.</footer>
+</body>
+</html>
